@@ -225,10 +225,51 @@ body {
     background: #eee;
 }
 
+
+.landing {
+    position: relative;
+    overflow: hidden;
+}
+
+.floating-hearts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    overflow: hidden;
+    clip-path: path("M 62.5 112 C 45 95 5 65 5 38 C 5 5 45 -5 62.5 25 C 80 -5 120 5 120 38 C 120 65 80 95 62.5 112 Z");
+}
+
+.heart img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translateX(-15px);
+}
+
+.heart-1 {
+    top: 35px;
+    left: 25px;
+    transform: rotate(-15deg);
+}
+
+.heart-2 {
+    top: 35px;
+    right: 9px;
+    transform: rotate(15deg);
+}
+
+
 @media (min-width: 700px) {
     .photo-grid {
         grid-template-columns: repeat(5, 1fr);
         gap: 8px;
         padding: 12px;
     }
+
 }
