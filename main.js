@@ -7,7 +7,6 @@ const slideshow = document.getElementById('slideshow');
 const photoA = document.getElementById('photoA');
 const photoB = document.getElementById('photoB');
 
-const enterButton = document.getElementById('enterButton');
 const closeButton = document.getElementById('closeButton');
 const previousButton = document.getElementById('previousButton');
 const nextButton = document.getElementById('nextButton');
@@ -27,10 +26,7 @@ let requestId = 0;
 const duration = 5000;
 const imageCache = new Map();
 
-const enterButtonLabel = enterButton.textContent;
 
-enterButton.disabled = true;
-enterButton.textContent = 'Loading photos...';
 
 async function loadPhotos() {
     try {
@@ -61,7 +57,6 @@ async function loadPhotos() {
             throw new Error('No photographs found');
         }
 
-        enterButton.disabled = false;
         enterButton.textContent = enterButtonLabel;
 
         photoCounter.textContent = `0 / ${photos.length}`;
@@ -70,7 +65,6 @@ async function loadPhotos() {
 
     } catch (error) {
         console.error(error);
-        enterButton.textContent = 'Unable to load photos';
     }
 }
 
@@ -257,7 +251,6 @@ function closeSlideshow() {
     resetTimer();
 }
 
-enterButton.addEventListener('click', enterSlideshow);
 nextButton.addEventListener('click', nextPhoto);
 previousButton.addEventListener('click', previousPhoto);
 pauseButton.addEventListener('click', togglePause);
