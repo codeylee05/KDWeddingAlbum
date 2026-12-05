@@ -272,19 +272,37 @@ body {
 
 .gallery-hearts {
     position: absolute;
-    inset: 0 0 auto;
-    height: 100%;
+    top: 5px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
     pointer-events: none;
-    overflow: hidden;
+    z-index: 0;
 }
 
 .gallery-hearts span {
-    position: absolute;
-    top: 12px;
+    position: static;
     color: white;
     font-size: 26px;
-    opacity: 0.70;
-    animation: float-heart 4s ease-in-out infinite;
+    opacity: 0.7;
+}
+
+.gallery-hearts span:nth-child(even) {
+    animation-delay: 1s;
+}
+
+@keyframes float-heart {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
 }
 
 .gallery-hearts span:nth-child(1) {
@@ -322,17 +340,27 @@ body {
     animation-delay: 1s;
 }
 
-@keyframes float-heart {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
+.site-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 12px;
+    color: #777;
+    background: #faf8f5;
+    z-index: 100;
+    box-sizing: border-box;
 }
+
+.site-footer a {
+    display: inline-block;
+    margin-top: 4px;
+    color: inherit;
+    text-decoration: none;
+}
+
 
 
 @media (min-width: 700px) {
